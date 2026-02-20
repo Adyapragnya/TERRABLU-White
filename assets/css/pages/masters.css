@@ -1,0 +1,8 @@
+/* Masters page */
+.pg-masters .master-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px; }
+.pg-masters .master-tile{ padding:14px; }
+.pg-masters .master-tile .t{ font-weight:1000; }
+.pg-masters .master-tile .s{ color:var(--muted); font-size:13px; margin-top:6px; }
+.pg-masters .master-tile .actions{ margin-top:12px; display:flex; gap:10px; }
+@media (max-width: 1100px){ .pg-masters .master-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 700px){ .pg-masters .master-grid{ grid-template-columns: 1fr; } }

@@ -1,0 +1,4 @@
+/* Help page */
+.pg-help .faq{ padding:14px; }
+.pg-help .q{ font-weight:1000; }
+.pg-help .a{ color:var(--muted); margin-top:6px; line-height:1.65; }

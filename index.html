@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TerraBlue — Login (Demo)</title>
+
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components/buttons.css" />
+  <link rel="stylesheet" href="assets/css/components/forms.css" />
+  <link rel="stylesheet" href="assets/css/components/toast.css" />
+  <link rel="stylesheet" href="assets/css/pages/auth.css" />
+</head>
+
+<body class="auth auth--fullscreen">
+  <!-- Background -->
+  <div class="auth-bg" aria-hidden="true"></div>
+  <div class="auth-vignette" aria-hidden="true"></div>
+
+  <!-- ✅ Splash Loader (PURE CSS, auto hides after 4s) -->
+  <div class="tb-splash" role="status" aria-live="polite" aria-label="TerraBlu loading">
+    <div class="tb-splash__word" aria-hidden="true"><span>TERRABLU</span></div>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Transition overlay -->
+  <div class="auth-transition" id="authTransition" aria-hidden="true"></div>
+
+  <!-- Centered login -->
+  <main class="auth-center">
+    <section class="auth-panel" role="region" aria-label="Sign in">
+
+      <!-- ✅ Logo (big, transparent, glow) -->
+      <div class="auth-brand-top">
+        <img class="auth-logo-top" src="assets/img/terrablue-logo.png" alt="TerraBlu"
+          onerror="this.style.display='none';" />
+      </div>
+
+      <h1 class="auth-heading">Sign in</h1>
+
+      <form class="auth-form" id="loginForm" autocomplete="on">
+        <div class="f-field">
+          <input class="auth-input" id="email" name="email" type="text" placeholder="Username" value="demo@terrablue.io"
+            autocomplete="username" aria-label="Username" />
+        </div>
+
+        <div class="f-field">
+          <input class="auth-input" id="password" name="password" type="password" placeholder="Password"
+            value="Demo@123" autocomplete="current-password" aria-label="Password" />
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" checked />
+            <span>Remember Me</span>
+          </label>
+
+          <a class="auth-link" href="#">Forgot Your Password?</a>
+        </div>
+
+        <button class="auth-btn" id="loginBtn" type="submit">
+          <span class="btn-text">Login</span>
+          <span class="btn-dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <div class="auth-foot">
+          Need an account? <a class="auth-link" href="#">Signup</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!--  Success Modal -->
+  <div class="auth-modal" id="successModal" role="dialog" aria-modal="true" aria-label="Login success" hidden>
+    <div class="auth-modal__backdrop"></div>
+    <div class="auth-modal__card">
+      <div class="auth-modal__icon" aria-hidden="true">✓</div>
+      <div class="auth-modal__title">Login Successful</div>
+      <div class="auth-modal__sub">Welcome back to TerraBlu Console.</div>
+      <div class="auth-modal__meta">Redirecting to dashboard…</div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Confetti (no libs) ----------
+    function startConfetti(durationMs = 1200) {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+
+      function resize() {
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const colors = ["#FF6B0F", "#17479D", "#ffffff", "#ffd2b8", "#8fb3ff"];
+      const particles = [];
+      const count = 140;
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth / 2 + (Math.random() * 120 - 60),
+          y: window.innerHeight / 2 - 40,
+          vx: (Math.random() * 10 - 5),
+          vy: (Math.random() * -10 - 6),
+          g: 0.35 + Math.random() * 0.25,
+          r: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.25,
+          c: colors[(Math.random() * colors.length) | 0],
+          life: 0,
+          max: 55 + (Math.random() * 30 | 0),
+        });
+      }
+
+      let raf = 0;
+      const t0 = performance.now();
+
+      function tick() {
+        const now = performance.now();
+        const elapsed = now - t0;
+
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (const p of particles) {
+          p.life++;
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+
+          const alpha = Math.max(0, 1 - p.life / p.max);
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r / 2, p.r * 2.4, p.r);
+          ctx.restore();
+        }
+
+        if (elapsed < durationMs) raf = requestAnimationFrame(tick);
+        else {
+          cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          window.removeEventListener("resize", resize);
+        }
+      }
+      tick();
+    }
+
+    function showSuccessModal() {
+      const modal = document.getElementById("successModal");
+      modal.hidden = false;
+      modal.classList.add("is-open");
+    }
+
+    function runTransitionAndRedirect(url) {
+      const t = document.getElementById("authTransition");
+      t.classList.add("is-active");
+      setTimeout(() => { window.location.href = url; }, 420);
+    }
+
+    const AUTH_KEY = "tb_demo_auth";
+    const form = document.getElementById("loginForm");
+    const btn = document.getElementById("loginBtn");
+
+    function authStore(){
+      const email = (document.getElementById("email")?.value || "demo@terrablue.io").trim();
+      const remember = !!document.querySelector(".auth-check input[type='checkbox']")?.checked;
+      const user = { name: "Demo Admin", role: "SUPER ADMIN", email };
+      const payload = { user, issued_at: Date.now() };
+      try{
+        (remember ? localStorage : sessionStorage).setItem(AUTH_KEY, JSON.stringify(payload));
+        if(!remember) localStorage.removeItem(AUTH_KEY);
+      }catch{}
+    }
+
+    function authGet(){
+      try{
+        return JSON.parse(localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY) || "null");
+      }catch{
+        return null;
+      }
+    }
+
+    function nextUrl(){
+      try{
+        const p = new URLSearchParams(location.search);
+        return p.get("next") || "app.html#/dashboard";
+      }catch{
+        return "app.html#/dashboard";
+      }
+    }
+
+    // If already signed in, skip login
+    if (authGet()){
+      setTimeout(()=>{ window.location.replace(nextUrl()); }, 50);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      btn.classList.add("is-loading");
+      btn.disabled = true;
+
+      authStore();
+
+      showSuccessModal();
+      startConfetti(1200);
+
+      setTimeout(() => {
+        runTransitionAndRedirect(nextUrl());
+      }, 650);
+    });
+  </script>
+</body>
+
+</html>

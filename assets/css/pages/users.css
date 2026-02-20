@@ -1,0 +1,1138 @@
+/* =========================================================
+   TerraBlue — Users (People Directory / RBAC)
+   Keep brand colors:
+   --tb-blue:   #17479D
+   --tb-orange: #FF6B0F
+   Drop into: src/pages/users/users.css (or pg-users.css)
+   ========================================================= */
+
+/* Page-scoped tokens (safe even if you already have :root tokens) */
+.pg-users {
+    --tb-blue: #17479D;
+    --tb-orange: #FF6B0F;
+
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+
+    --line: rgba(15, 23, 42, .10);
+    --line-2: rgba(15, 23, 42, .08);
+
+    --shadow: 0 14px 34px rgba(15, 23, 42, .08);
+    --shadow-2: 0 8px 22px rgba(15, 23, 42, .06);
+
+    --r12: 12px;
+    --r14: 14px;
+    --r16: 16px;
+}
+
+.pg-users .u-muted {
+    color: var(--muted);
+}
+
+.pg-users .u-right {
+    margin-left: auto;
+}
+
+.pg-users .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r16);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   Page Header (title + actions)
+--------------------------------------------------------- */
+.pg-users .page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.pg-users .ph-title {
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    color: var(--text);
+}
+
+.pg-users .ph-meta {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+/* Actions row responsiveness */
+.pg-users .page-head .u-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------
+   Buttons (upgrade look to match screenshots)
+--------------------------------------------------------- */
+.pg-users .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    height: 36px;
+    padding: 0 12px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .08s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.pg-users .btn:active {
+    transform: translateY(1px);
+}
+
+.pg-users .btn:focus {
+    outline: none;
+}
+
+.pg-users .btn:focus-visible {
+    box-shadow: 0 0 0 4px rgba(23, 71, 157, .18);
+}
+
+.pg-users .btn-primary {
+    background: var(--tb-blue);
+    color: #fff;
+    box-shadow: 0 10px 18px rgba(23, 71, 157, .18);
+}
+
+.pg-users .btn-primary:hover {
+    box-shadow: 0 12px 22px rgba(23, 71, 157, .22);
+}
+
+.pg-users .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.pg-users .btn-outline:hover {
+    border-color: rgba(23, 71, 157, .22);
+    box-shadow: 0 10px 18px rgba(15, 23, 42, .06);
+}
+
+.pg-users .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+}
+
+.pg-users .btn-ghost:hover {
+    background: rgba(15, 23, 42, .04);
+    color: var(--text);
+}
+
+.pg-users .btn-icon {
+    width: 34px;
+    padding: 0;
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   Inputs / Selects (match clean, soft borders)
+--------------------------------------------------------- */
+.pg-users .f-input,
+.pg-users .f-select,
+.pg-users .f-textarea {
+    width: 100%;
+    border: 1px solid rgba(148, 163, 184, .45);
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.pg-users .f-textarea {
+    height: 96px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.pg-users .f-input::placeholder {
+    color: rgba(100, 116, 139, .75);
+}
+
+.pg-users .f-input:focus,
+.pg-users .f-select:focus,
+.pg-users .f-textarea:focus {
+    outline: none;
+    border-color: rgba(23, 71, 157, .55);
+    box-shadow: 0 0 0 4px rgba(23, 71, 157, .14);
+}
+
+.pg-users .f-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba(100, 116, 139, .95);
+}
+
+.pg-users .f-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: rgba(30, 41, 59, .9);
+    margin-bottom: 6px;
+}
+
+.pg-users .f-field {
+    min-width: 220px;
+}
+
+/* ---------------------------------------------------------
+   Top KPI cards (People Directory style)
+   (Use if you render summary cards above table)
+--------------------------------------------------------- */
+.pg-users .user-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pg-users .kpi-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r16);
+    box-shadow: var(--shadow-2);
+    padding: 14px 14px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pg-users .kpi-card .k-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: rgba(100, 116, 139, .9);
+}
+
+.pg-users .kpi-card .k-value {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -.4px;
+    color: var(--text);
+}
+
+.pg-users .kpi-card .k-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(100, 116, 139, .95);
+}
+
+.pg-users .kpi-card .k-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(15, 23, 42, .08);
+}
+
+.pg-users .kpi-card.kpi-blue {
+    background: linear-gradient(0deg, rgba(23, 71, 157, .06), rgba(23, 71, 157, .06)), #fff;
+    border-color: rgba(23, 71, 157, .20);
+}
+
+.pg-users .kpi-card.kpi-blue .k-icon {
+    background: rgba(23, 71, 157, .10);
+    color: var(--tb-blue);
+}
+
+.pg-users .kpi-card.kpi-green {
+    background: linear-gradient(0deg, rgba(16, 185, 129, .07), rgba(16, 185, 129, .07)), #fff;
+    border-color: rgba(16, 185, 129, .22);
+}
+
+.pg-users .kpi-card.kpi-green .k-icon {
+    background: rgba(16, 185, 129, .12);
+    color: #0f9f6e;
+}
+
+.pg-users .kpi-card.kpi-orange {
+    background: linear-gradient(0deg, rgba(255, 107, 15, .08), rgba(255, 107, 15, .08)), #fff;
+    border-color: rgba(255, 107, 15, .22);
+}
+
+.pg-users .kpi-card.kpi-orange .k-icon {
+    background: rgba(255, 107, 15, .12);
+    color: var(--tb-orange);
+}
+
+.pg-users .kpi-card.kpi-red {
+    background: linear-gradient(0deg, rgba(239, 68, 68, .07), rgba(239, 68, 68, .07)), #fff;
+    border-color: rgba(239, 68, 68, .22);
+}
+
+.pg-users .kpi-card.kpi-red .k-icon {
+    background: rgba(239, 68, 68, .12);
+    color: #ef4444;
+}
+
+/* ---------------------------------------------------------
+   Tabs row (All / Active / Pending / Inactive) — optional
+--------------------------------------------------------- */
+.pg-users .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 12px 0;
+}
+
+.pg-users .tab {
+    background: rgba(15, 23, 42, .03);
+    border: 1px solid rgba(15, 23, 42, .06);
+    color: rgba(30, 41, 59, .85);
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.pg-users .tab:hover {
+    background: rgba(23, 71, 157, .06);
+    border-color: rgba(23, 71, 157, .18);
+}
+
+.pg-users .tab.is-active {
+    background: rgba(23, 71, 157, .10);
+    border-color: rgba(23, 71, 157, .22);
+    color: var(--tb-blue);
+}
+
+.pg-users .tab .tab-badge {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, .08);
+    color: rgba(30, 41, 59, .85);
+}
+
+/* ---------------------------------------------------------
+   Filters bar (your existing block, upgraded)
+--------------------------------------------------------- */
+.pg-users .filters {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(246, 248, 252, .92), rgba(255, 255, 255, 1));
+}
+
+.pg-users .filters .f-input {
+    max-width: 320px;
+}
+
+.pg-users .filters .f-select {
+    max-width: 200px;
+}
+
+/* nice search icon wrapper (optional: add .searchwrap around input) */
+.pg-users .searchwrap {
+    position: relative;
+    max-width: 360px;
+    flex: 1 1 280px;
+}
+
+.pg-users .searchwrap .f-input {
+    padding-left: 36px;
+}
+
+.pg-users .searchwrap::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    opacity: .55;
+    /* simple magnifier via CSS mask if you have icon system; safe fallback: none */
+    background: currentColor;
+    color: rgba(100, 116, 139, .85);
+    -webkit-mask: radial-gradient(circle at 45% 45%, #000 36%, transparent 38%) top left/100% 100% no-repeat;
+    mask: radial-gradient(circle at 45% 45%, #000 36%, transparent 38%) top left/100% 100% no-repeat;
+}
+
+/* ---------------------------------------------------------
+   Chips / Status pills (Role badges + statuses)
+--------------------------------------------------------- */
+.pg-users .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    border: 1px solid rgba(15, 23, 42, .08);
+    background: rgba(15, 23, 42, .03);
+    color: rgba(30, 41, 59, .85);
+}
+
+.pg-users .chip-ghost {
+    background: rgba(15, 23, 42, .03);
+    border-color: rgba(15, 23, 42, .08);
+    color: rgba(30, 41, 59, .78);
+}
+
+.pg-users .chip-blue {
+    background: rgba(23, 71, 157, .10);
+    border-color: rgba(23, 71, 157, .22);
+    color: var(--tb-blue);
+}
+
+.pg-users .chip-orange {
+    background: rgba(255, 107, 15, .12);
+    border-color: rgba(255, 107, 15, .24);
+    color: var(--tb-orange);
+}
+
+.pg-users .chip-green {
+    background: rgba(16, 185, 129, .12);
+    border-color: rgba(16, 185, 129, .24);
+    color: #0f9f6e;
+}
+
+.pg-users .chip-red {
+    background: rgba(239, 68, 68, .12);
+    border-color: rgba(239, 68, 68, .24);
+    color: #ef4444;
+}
+
+/* Status (Active / Pending / Suspended) */
+.pg-users .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, .08);
+    background: #fff;
+}
+
+.pg-users .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, .9);
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, .15);
+}
+
+.pg-users .status.ok {
+    color: #0f9f6e;
+    background: rgba(16, 185, 129, .08);
+    border-color: rgba(16, 185, 129, .22);
+}
+
+.pg-users .status.ok::before {
+    background: #0f9f6e;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, .20);
+}
+
+.pg-users .status.warn {
+    color: var(--tb-orange);
+    background: rgba(255, 107, 15, .10);
+    border-color: rgba(255, 107, 15, .24);
+}
+
+.pg-users .status.warn::before {
+    background: var(--tb-orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 15, .22);
+}
+
+.pg-users .status.bad {
+    color: #ef4444;
+    background: rgba(239, 68, 68, .08);
+    border-color: rgba(239, 68, 68, .22);
+}
+
+.pg-users .status.bad::before {
+    background: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .20);
+}
+
+/* ---------------------------------------------------------
+   Table (People Directory look)
+--------------------------------------------------------- */
+.pg-users .table-wrap {
+    width: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+}
+
+.pg-users .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 920px;
+    /* keeps columns readable */
+}
+
+.pg-users .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 12px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    font-weight: 900;
+    color: rgba(100, 116, 139, .95);
+    white-space: nowrap;
+}
+
+.pg-users .table tbody td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 13px;
+    color: rgba(30, 41, 59, .92);
+    vertical-align: middle;
+}
+
+.pg-users .table tbody tr {
+    transition: background .15s ease;
+}
+
+.pg-users .table tbody tr:hover {
+    background: rgba(23, 71, 157, .03);
+}
+
+.pg-users .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Compact “Actions” alignment */
+.pg-users .table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.pg-users .table-actions .btn-icon {
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+.pg-users .table-actions .btn-icon:hover {
+    border-color: rgba(15, 23, 42, .10);
+    background: rgba(15, 23, 42, .03);
+}
+
+/* If you use icon glyphs like ✎ 🗑, normalize */
+.pg-users .table-actions .btn-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ---------------------------------------------------------
+   Pager (bottom right pill pages)
+--------------------------------------------------------- */
+.pg-users .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff, rgba(246, 248, 252, .75));
+}
+
+.pg-users .pager .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* optional numeric pills */
+.pg-users .page-pill {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, .10);
+    background: #fff;
+    font-weight: 900;
+    font-size: 12px;
+    color: rgba(30, 41, 59, .85);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pg-users .page-pill.is-active {
+    background: rgba(23, 71, 157, .10);
+    border-color: rgba(23, 71, 157, .22);
+    color: var(--tb-blue);
+}
+
+/* ---------------------------------------------------------
+   Form panel (UsersNew + modal forms)
+--------------------------------------------------------- */
+.pg-users .panel.form {
+    padding: 14px;
+}
+
+.pg-users .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pg-users .f-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------------------
+   Modal (if your app modal uses .modal/.modal-card etc.)
+   Works with your openModal(html) content.
+--------------------------------------------------------- */
+.modal .panel.form {
+    border: 1px solid var(--line);
+    border-radius: var(--r16);
+    box-shadow: none;
+}
+
+/* ---------------------------------------------------------
+   Responsive rules
+--------------------------------------------------------- */
+@media (max-width: 1100px) {
+    .pg-users .user-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .pg-users .page-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pg-users .page-head .u-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .pg-users .filters .f-input {
+        max-width: 100%;
+    }
+
+    .pg-users .filters .f-select {
+        max-width: 100%;
+    }
+
+    .pg-users .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pg-users .panel.form {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pg-users .btn {
+        width: 100%;
+    }
+
+    .pg-users .page-head .u-right {
+        gap: 8px;
+    }
+}
+
+/* ---------------------------------------------------------
+   Optional: “People Directory” density improvements
+--------------------------------------------------------- */
+.pg-users .table tbody td:first-child strong {
+    font-weight: 900;
+    color: rgba(15, 23, 42, .92);
+}
+
+.pg-users .table td .u-muted {
+    font-size: 12.5px;
+}
+
+.pg-users .table td:nth-child(7) {
+    /* actions column if 7th */
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* src/pages/users/users_new.css (or append into users.css) */
+/* Wizard Create User — TerraBlue */
+
+.pg-users-new .wizard {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.pg-users-new .wiz-top {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(246, 248, 252, .95), #fff);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.pg-users-new .wiz-steps {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pg-users-new .wiz-stepbtn {
+    border: 1px solid rgba(15, 23, 42, .10);
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .08s ease;
+}
+
+.pg-users-new .wiz-stepbtn:active {
+    transform: translateY(1px);
+}
+
+.pg-users-new .wiz-stepbtn:hover {
+    border-color: rgba(23, 71, 157, .22);
+    box-shadow: 0 10px 18px rgba(15, 23, 42, .06);
+}
+
+.pg-users-new .wiz-stepbtn.is-active {
+    background: rgba(23, 71, 157, .06);
+    border-color: rgba(23, 71, 157, .25);
+}
+
+.pg-users-new .wiz-stepbtn .dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: var(--tb-blue);
+    background: rgba(23, 71, 157, .10);
+    border: 1px solid rgba(23, 71, 157, .20);
+}
+
+.pg-users-new .wiz-stepbtn.is-active .dot {
+    color: #fff;
+    background: var(--tb-blue);
+    border-color: rgba(23, 71, 157, .35);
+}
+
+.pg-users-new .wiz-stepbtn .meta .t {
+    font-weight: 900;
+    font-size: 13px;
+    color: rgba(15, 23, 42, .92);
+}
+
+.pg-users-new .wiz-stepbtn .meta .s {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(100, 116, 139, .95);
+}
+
+.pg-users-new .wiz-progress {
+    min-width: 240px;
+    margin-left: auto;
+}
+
+.pg-users-new .wiz-progress .bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, .06);
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, .08);
+}
+
+.pg-users-new .wiz-progress .fill {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, rgba(23, 71, 157, 1), rgba(255, 107, 15, 1));
+}
+
+.pg-users-new .wiz-progress .pct {
+    margin-top: 8px;
+    font-size: 12px;
+    color: rgba(100, 116, 139, .95);
+}
+
+.pg-users-new .wiz-body {
+    padding: 14px;
+    background: #fff;
+}
+
+.pg-users-new .wiz-step {
+    display: none;
+}
+
+.pg-users-new .wiz-step.is-active {
+    display: block;
+}
+
+.pg-users-new .wiz-card {
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 16px;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(246, 248, 252, .60), #fff);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, .05);
+}
+
+.pg-users-new .wiz-title {
+    font-weight: 900;
+    font-size: 15px;
+    color: rgba(15, 23, 42, .92);
+}
+
+.pg-users-new .wiz-sub {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: rgba(100, 116, 139, .95);
+    margin-bottom: 12px;
+}
+
+.pg-users-new .wiz-divider {
+    height: 1px;
+    background: rgba(15, 23, 42, .08);
+    margin: 2px 0;
+}
+
+.pg-users-new .upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px dashed rgba(23, 71, 157, .25);
+    background: rgba(23, 71, 157, .04);
+}
+
+.pg-users-new .upload-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(23, 71, 157, .95), rgba(255, 107, 15, .75));
+    box-shadow: 0 14px 22px rgba(15, 23, 42, .10);
+}
+
+.pg-users-new .upload-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pg-users-new .toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, .08);
+    background: rgba(15, 23, 42, .02);
+}
+
+/* switch */
+.pg-users-new .switch {
+    position: relative;
+    width: 44px;
+    height: 26px;
+}
+
+.pg-users-new .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.pg-users-new .slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, .28);
+    transition: .18s ease;
+}
+
+.pg-users-new .slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 8px 14px rgba(15, 23, 42, .15);
+    transition: .18s ease;
+}
+
+.pg-users-new .switch input:checked+.slider {
+    background: rgba(23, 71, 157, .65);
+}
+
+.pg-users-new .switch input:checked+.slider::before {
+    transform: translateX(18px);
+}
+
+/* Permissions */
+.pg-users-new .perm-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.pg-users-new .perm-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pg-users-new .perm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pg-users-new .perm-card {
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.pg-users-new .perm-head {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(15, 23, 42, .08);
+    background: rgba(23, 71, 157, .04);
+}
+
+.pg-users-new .perm-title {
+    font-weight: 900;
+    font-size: 13px;
+    color: rgba(15, 23, 42, .92);
+}
+
+.pg-users-new .perm-list {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pg-users-new .perm-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, .06);
+    background: rgba(15, 23, 42, .02);
+    cursor: pointer;
+}
+
+.pg-users-new .perm-row:hover {
+    border-color: rgba(23, 71, 157, .20);
+    background: rgba(23, 71, 157, .04);
+}
+
+.pg-users-new .perm-name {
+    font-weight: 800;
+    font-size: 13px;
+    color: rgba(30, 41, 59, .92);
+}
+
+.pg-users-new .perm-foot {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* Review */
+.pg-users-new .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pg-users-new .review-card {
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 16px;
+    padding: 12px;
+    background: #fff;
+}
+
+.pg-users-new .review-h {
+    font-weight: 900;
+    font-size: 13px;
+    color: rgba(15, 23, 42, .92);
+    margin-bottom: 8px;
+}
+
+.pg-users-new .review-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(15, 23, 42, .06);
+}
+
+.pg-users-new .review-row:first-of-type {
+    border-top: none;
+}
+
+.pg-users-new .review-row span {
+    color: rgba(100, 116, 139, .95);
+    font-size: 12.5px;
+}
+
+.pg-users-new .review-row strong {
+    color: rgba(15, 23, 42, .92);
+}
+
+.pg-users-new .review-pillwrap {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pg-users-new .review-pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(23, 71, 157, .18);
+    background: rgba(23, 71, 157, .08);
+    color: rgba(23, 71, 157, .95);
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.pg-users-new .warnbox {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 107, 15, .22);
+    background: rgba(255, 107, 15, .08);
+}
+
+.pg-users-new .warn-ic {
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 107, 15, .18);
+    color: var(--tb-orange);
+    font-weight: 900;
+}
+
+/* footer actions */
+.pg-users-new .wiz-actions {
+    padding: 14px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff, rgba(246, 248, 252, .75));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pg-users-new .wiz-actions .right {
+    display: flex;
+    gap: 10px;
+}
+
+/* responsive */
+@media (max-width: 980px) {
+    .pg-users-new .perm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pg-users-new .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .pg-users-new .wiz-progress {
+        width: 100%;
+    }
+
+    .pg-users-new .wiz-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pg-users-new .wiz-actions .right {
+        width: 100%;
+    }
+
+    .pg-users-new .wiz-actions .right .btn {
+        width: 100%;
+    }
+}

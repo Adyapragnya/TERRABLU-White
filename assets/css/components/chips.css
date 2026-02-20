@@ -1,0 +1,28 @@
+/* Chips / Badges */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid transparent;
+}
+.chip-blue{ background: rgba(23,71,157,.08); color:#0f3f93; border-color: rgba(23,71,157,.14); }
+.chip-orange{ background: rgba(255,107,15,.10); color:#a34706; border-color: rgba(255,107,15,.18); }
+.chip-ghost{ background: rgba(2,6,23,.03); color: var(--muted); border-color: rgba(2,6,23,.08); }
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:900;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid;
+}
+.status.ok{ background: rgba(16,185,129,.10); color:#065f46; border-color: rgba(16,185,129,.18); }
+.status.warn{ background: rgba(245,158,11,.10); color:#7c4a00; border-color: rgba(245,158,11,.20); }
+.status.bad{ background: rgba(239,68,68,.10); color:#7f1d1d; border-color: rgba(239,68,68,.18); }

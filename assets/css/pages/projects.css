@@ -1,0 +1,427 @@
+/* ===============================
+   TerraBlue — Projects Wizard
+   Page: /projects/new (demo)
+   Scope: .pg-projects
+================================ */
+
+/* page spacing */
+.pg-projects .wizard {
+    padding: 16px;
+}
+
+.pg-projects .wizard .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* header line under stepper */
+.pg-projects .wiz-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.pg-projects .wiz-meta .left {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pg-projects .wiz-meta .right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* progress bar */
+.pg-projects .wiz-progress {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(23, 71, 157, 0.10);
+    border: 1px solid rgba(23, 71, 157, 0.18);
+    flex: 1;
+    min-width: 180px;
+}
+
+.pg-projects .wiz-progress>i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(23, 71, 157, 1), rgba(255, 107, 15, 1));
+    transition: width .35s ease;
+}
+
+/* stepper */
+.pg-projects .stepper {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.pg-projects .stepper .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, .10);
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    user-select: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.pg-projects .stepper .step:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(2, 6, 23, .08);
+}
+
+.pg-projects .stepper .num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: rgba(23, 71, 157, 1);
+    background: rgba(23, 71, 157, .10);
+    border: 1px solid rgba(23, 71, 157, .18);
+}
+
+.pg-projects .stepper .label {
+    line-height: 1.1;
+}
+
+.pg-projects .stepper .label .t {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: rgba(2, 6, 23, .88);
+}
+
+.pg-projects .stepper .label .s {
+    font-size: 11.5px;
+    color: rgba(2, 6, 23, .55);
+    margin-top: 1px;
+}
+
+.pg-projects .stepper .step.active {
+    border-color: rgba(23, 71, 157, .35);
+    box-shadow: 0 16px 40px rgba(23, 71, 157, .14);
+}
+
+.pg-projects .stepper .step.active .num {
+    color: #fff;
+    background: rgba(23, 71, 157, 1);
+    border-color: rgba(23, 71, 157, 1);
+}
+
+.pg-projects .stepper .step.done {
+    border-color: rgba(16, 185, 129, .35);
+}
+
+.pg-projects .stepper .step.done .num {
+    color: #10b981;
+    background: rgba(16, 185, 129, .12);
+    border-color: rgba(16, 185, 129, .22);
+}
+
+/* layout: form + side summary */
+.pg-projects .wiz-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 12px;
+}
+
+@media (max-width: 980px) {
+    .pg-projects .wiz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* step panel */
+.pg-projects .wiz-step {
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, .10);
+    background: rgba(255, 255, 255, .70);
+    backdrop-filter: blur(10px);
+}
+
+.pg-projects .wiz-step .step-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.pg-projects .wiz-step .step-title .h {
+    font-weight: 900;
+    letter-spacing: .2px;
+    color: rgba(2, 6, 23, .92);
+    font-size: 14.5px;
+}
+
+.pg-projects .wiz-step .step-title .p {
+    margin-top: 2px;
+    color: rgba(2, 6, 23, .55);
+    font-size: 12.5px;
+}
+
+/* badges */
+.pg-projects .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid rgba(15, 23, 42, .12);
+    background: rgba(255, 255, 255, .6);
+}
+
+.pg-projects .badge.blue {
+    border-color: rgba(23, 71, 157, .25);
+    color: rgba(23, 71, 157, 1);
+    background: rgba(23, 71, 157, .08);
+}
+
+.pg-projects .badge.orange {
+    border-color: rgba(255, 107, 15, .28);
+    color: rgba(255, 107, 15, 1);
+    background: rgba(255, 107, 15, .10);
+}
+
+.pg-projects .badge.green {
+    border-color: rgba(16, 185, 129, .28);
+    color: rgba(16, 185, 129, 1);
+    background: rgba(16, 185, 129, .10);
+}
+
+/* form grid enhancements */
+.pg-projects .form-grid {
+    gap: 12px;
+}
+
+.pg-projects .f-field {
+    position: relative;
+}
+
+.pg-projects .f-field .hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba(2, 6, 23, .55);
+}
+
+.pg-projects .req {
+    color: rgba(255, 107, 15, 1);
+    font-weight: 900;
+    margin-left: 4px;
+}
+
+.pg-projects .f-input,
+.pg-projects .f-select,
+.pg-projects .f-textarea {
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, .14);
+    background: rgba(255, 255, 255, .85);
+    transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease;
+}
+
+.pg-projects .f-input:focus,
+.pg-projects .f-select:focus,
+.pg-projects .f-textarea:focus {
+    outline: none;
+    border-color: rgba(23, 71, 157, .45);
+    box-shadow: 0 0 0 4px rgba(23, 71, 157, .12);
+}
+
+.pg-projects .f-field.invalid .f-input,
+.pg-projects .f-field.invalid .f-select,
+.pg-projects .f-field.invalid .f-textarea {
+    border-color: rgba(239, 68, 68, .55);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, .10);
+}
+
+.pg-projects .f-field .err {
+    display: none;
+    margin-top: 6px;
+    color: rgba(239, 68, 68, 1);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pg-projects .f-field.invalid .err {
+    display: block;
+}
+
+/* section divider inside step */
+.pg-projects .wiz-split {
+    margin: 12px 0;
+    height: 1px;
+    background: rgba(2, 6, 23, .08);
+}
+
+/* right summary card */
+.pg-projects .wiz-summary {
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, .10);
+    background: radial-gradient(1200px 320px at 10% -20%, rgba(23, 71, 157, .16), transparent 60%),
+        radial-gradient(1000px 280px at 90% 0%, rgba(255, 107, 15, .14), transparent 60%),
+        rgba(255, 255, 255, .60);
+    backdrop-filter: blur(10px);
+}
+
+.pg-projects .wiz-summary .t {
+    font-weight: 900;
+    color: rgba(2, 6, 23, .90);
+    font-size: 13.5px;
+    margin-bottom: 10px;
+}
+
+.pg-projects .sum-list {
+    display: grid;
+    gap: 8px;
+}
+
+.pg-projects .sum-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid rgba(15, 23, 42, .10);
+}
+
+.pg-projects .sum-item .k {
+    color: rgba(2, 6, 23, .60);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.pg-projects .sum-item .v {
+    color: rgba(2, 6, 23, .90);
+    font-size: 12.5px;
+    font-weight: 900;
+    text-align: right;
+}
+
+.pg-projects .sum-mini {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px dashed rgba(15, 23, 42, .16);
+    color: rgba(2, 6, 23, .62);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+/* sticky bottom actions */
+.pg-projects .wiz-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .72);
+    border: 1px solid rgba(15, 23, 42, .10);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pg-projects .wiz-actions .left {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pg-projects .wiz-actions .right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pg-projects .wiz-actions .small {
+    color: rgba(2, 6, 23, .55);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* review block */
+.pg-projects .review {
+    display: grid;
+    gap: 10px;
+}
+
+.pg-projects .review .box {
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid rgba(15, 23, 42, .10);
+    padding: 10px;
+}
+
+.pg-projects .review .box .h {
+    font-weight: 900;
+    font-size: 12.5px;
+    color: rgba(2, 6, 23, .85);
+    margin-bottom: 6px;
+}
+
+.pg-projects .review .kv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+@media (max-width: 560px) {
+    .pg-projects .review .kv {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pg-projects .review .kv .r {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid rgba(15, 23, 42, .08);
+}
+
+.pg-projects .review .kv .r .k {
+    font-weight: 800;
+    color: rgba(2, 6, 23, .55);
+    font-size: 12px;
+}
+
+.pg-projects .review .kv .r .v {
+    font-weight: 900;
+    color: rgba(2, 6, 23, .90);
+    font-size: 12.5px;
+    text-align: right;
+}

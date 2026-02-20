@@ -1,0 +1,32 @@
+/* Tables */
+.table-wrap{ overflow:auto; }
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  min-width: 860px;
+}
+.table th,
+.table td{ padding:12px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+.table th{ text-align:left; color:var(--muted); font-weight:800; background: #fbfcff; position:sticky; top:0; z-index:1; }
+.table tr:hover td{ background: rgba(23,71,157,.03); }
+.table td strong{ font-weight:900; }
+
+.table-actions{ display:flex; gap:8px; justify-content:flex-end; }
+
+.t-toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+}
+.t-toolbar .title{ font-weight:900; }
+.t-toolbar .right{ margin-left:auto; display:flex; gap:10px; align-items:center; }
+
+.pager{ display:flex; align-items:center; gap:10px; padding:12px; color:var(--muted); font-size:13px; }
+.pager .right{ margin-left:auto; display:flex; gap:8px; }
+
+@media (max-width: 960px){
+  .table{ min-width: 720px; }
+}

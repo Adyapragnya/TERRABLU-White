@@ -1,0 +1,4 @@
+/* Reports page */
+.pg-reports .report-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+.pg-reports .preview{ min-height: 360px; padding:14px; }
+@media (max-width: 1000px){ .pg-reports .report-grid{ grid-template-columns:1fr; } }
